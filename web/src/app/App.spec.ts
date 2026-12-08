@@ -212,6 +212,7 @@ describe('the routes', () => {
 
   it('keeps the scroll position within a view, and starts a new view at the top', async () => {
     const { router } = await mountApp(api, '/terms')
+    // eslint-disable-next-line @typescript-eslint/no-deprecated -- The test reads the router's own scrollBehavior option, kept in router.ts.
     const scroll = router.options.scrollBehavior
     // A resolved location stands in for the normalized one the router passes after a navigation.
     const at = (path: string) => router.resolve(path) as RouteLocationNormalized

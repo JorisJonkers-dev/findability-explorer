@@ -1,4 +1,11 @@
-import { createRouter, createWebHistory, type RouteLocationNormalizedLoaded, type Router, type RouterHistory } from 'vue-router'
+import {
+  createRouter,
+  createWebHistory,
+  type RouteLocationNormalized,
+  type RouteLocationNormalizedLoaded,
+  type Router,
+  type RouterHistory,
+} from 'vue-router'
 import { goalTabTitle } from '../features/goals/domain/goals'
 import { trackPreviousPath } from '../features/shell/composables/navigation'
 
@@ -9,6 +16,19 @@ declare module 'vue-router' {
     /** Results is for everyone signed in; Manage is for administrators. */
     view?: 'results' | 'manage'
   }
+}
+
+/** Where a navigation leaves the page: a returning back goes where it was, a new view starts at the top. */
+const scrollBehaviour = (
+  to: RouteLocationNormalized,
+  from: RouteLocationNormalized,
+  saved: { left: number; top: number } | null,
+) => {
+  if (saved) return saved
+  // Help brings the topic at its address into view itself.
+  if (to.name === 'help-topic') return false
+  // Filters, a picked company and polling change the query, not the view; only a new view starts at the top.
+  return to.matched[0]?.components?.default === from.matched[0]?.components?.default ? false : { top: 0 }
 }
 
 /** The app's routes. Each view loads on demand, so the first paint carries only the shell. */
@@ -319,13 +339,8 @@ export function createAppRouter(history: RouterHistory = createWebHistory()): Ro
       { path: '/analyses/:id', redirect: (to) => `/manage/scans/${String(to.params.id)}` },
       { path: '/:rest(.*)*', redirect: '/' },
     ],
-    scrollBehavior: (to, from, saved) => {
-      if (saved) return saved
-      // Help brings the topic at its address into view itself.
-      if (to.name === 'help-topic') return false
-      // Filters, a picked company and polling change the query, not the view; only a new view starts at the top.
-      return to.matched[0]?.components?.default === from.matched[0]?.components?.default ? false : { top: 0 }
-    },
+    // eslint-disable-next-line @typescript-eslint/no-deprecated -- The ScrollRestoration plugin cannot hold a position (it always scrolls), nor tell one view from another by component.
+    scrollBehavior: scrollBehaviour,
   })
   trackPreviousPath(router)
   return router

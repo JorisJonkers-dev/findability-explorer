@@ -39,7 +39,7 @@ jobs:
 
       # Routes the installs below through the estate's packages proxy.
       - name: Set up the packages proxy
-        uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@56598a9e4b6f2f184570c56f0b324e8ec2a4cd80 # v0.52.0
+        uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@v1
         with:
           token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
           require-package-proxy: true

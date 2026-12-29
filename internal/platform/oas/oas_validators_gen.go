@@ -6968,7 +6968,7 @@ func (s LlmChoice) Validate() error {
 		return nil
 	case "chosen":
 		return nil
-	case "false":
+	case "off":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)

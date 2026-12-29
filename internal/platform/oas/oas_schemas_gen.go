@@ -4794,7 +4794,7 @@ type LlmChoice string
 const (
 	LlmChoiceDefault LlmChoice = "default"
 	LlmChoiceChosen  LlmChoice = "chosen"
-	LlmChoiceFalse   LlmChoice = "false"
+	LlmChoiceOff     LlmChoice = "off"
 )
 
 // AllValues returns all LlmChoice values.
@@ -4802,7 +4802,7 @@ func (LlmChoice) AllValues() []LlmChoice {
 	return []LlmChoice{
 		LlmChoiceDefault,
 		LlmChoiceChosen,
-		LlmChoiceFalse,
+		LlmChoiceOff,
 	}
 }
 
@@ -4813,7 +4813,7 @@ func (s LlmChoice) MarshalText() ([]byte, error) {
 		return []byte(s), nil
 	case LlmChoiceChosen:
 		return []byte(s), nil
-	case LlmChoiceFalse:
+	case LlmChoiceOff:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -4829,8 +4829,8 @@ func (s *LlmChoice) UnmarshalText(data []byte) error {
 	case LlmChoiceChosen:
 		*s = LlmChoiceChosen
 		return nil
-	case LlmChoiceFalse:
-		*s = LlmChoiceFalse
+	case LlmChoiceOff:
+		*s = LlmChoiceOff
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)

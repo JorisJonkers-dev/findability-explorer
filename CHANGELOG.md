@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.12.4](https://github.com/JorisJonkers-dev/findability-explorer/compare/v1.12.3...v1.12.4) (2026-12-30)
+
+
+### Bug Fixes
+
+* **ci:** cancel superseded runs and skip label events ([#139](https://github.com/JorisJonkers-dev/findability-explorer/issues/139)) ([553a62c](https://github.com/JorisJonkers-dev/findability-explorer/commit/553a62c783d06ea85b303d7c83f66a60d7d727ec))
+* **deps:** update minor and patch dependencies ([#138](https://github.com/JorisJonkers-dev/findability-explorer/issues/138)) ([13e898a](https://github.com/JorisJonkers-dev/findability-explorer/commit/13e898a4f468b60754dab069a46e21d1e2be46e1))
+* **deps:** update minor and patch dependencies ([#155](https://github.com/JorisJonkers-dev/findability-explorer/issues/155)) ([97dce26](https://github.com/JorisJonkers-dev/findability-explorer/commit/97dce26686ac987f0638f8b631a0fbc932c0568d))
+* **deps:** update module golang.org/x/net to v0.64.0 [security] ([#158](https://github.com/JorisJonkers-dev/findability-explorer/issues/158)) ([d803183](https://github.com/JorisJonkers-dev/findability-explorer/commit/d8031835fd9c95e580691fc7612ea9712986af1a))
+
 ## [1.12.3](https://github.com/JorisJonkers-dev/findability-explorer/compare/v1.12.2...v1.12.3) (2026-11-13)
 
 
